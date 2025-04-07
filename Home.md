@@ -7,38 +7,25 @@ Elizabeth’s and Brynns Lab 10 Report
 
 # Summary
 
-The goal of this lab is to learn ... and ... . We measured ..., ..., using ..., ..., and .... Finally, we created a repository in github to store the lab reports. This report is stored in this repository as a wiki.
+The goal of this lab is to learn how to develop a software in Python to search for water quality information, clean data, and display the results. Finally, we created a repository in github to store the lab reports. This report is stored in this repository as a wiki.
 
 # Materials
-List materials used in the lab (not the testing equipment, but that used to build the lab project)
-4 Resistors, 4 Capacitors
+
+* A computer with internet access
+* A Python compiler and IDE like Anaconda Cloud
 
 # Assembly Procedures
+
 Provide basic summary of steps performed in lab (**Do not copy and paste from lab assignment.**) The important part here is to provide detail that you had to develop in the lab which will be more important in later labs.
 You must include Schematics, Engineering Drawings, and Programming if appropriate in this section.
 
-1. What *YOU* did. How *YOU* did it.
-2. We solder the resistors to a solder bread board.
-- We set the temperature of the soldering iron to 700 &deg;C.
-- We tinned the soldering iron.
-- We made contact of the soldering iron, the component to be soldered, and some solder. Below is a picture.
-
-![A test image](https://github.com/cjarro-uky/BAE305-SP24-Lab1/blob/main/20240110_100436.jpg)
-
-Or perhaps a nicer smaller, centered image like this (using html):
-
-<p align="center">
-  <img src=https://github.com/cjarro-uky/BAE305-SP24-Lab1/blob/main/20240110_100436.jpg width=50%>
-</p>
-
 
 # Test Equipment
-1. Fluke 87 V DMM
-2. Oscilloscope Tektronix TS2012
-3. Function Generator
-4. Power Supply
+
+No test equipment needed.
 
 # Test Procedures
+
 This section deals with the method for obtaining your results. Make sure to be clear and concise such that a student next year can replicate the laboratory. How did you test the system to get your results.
 * To measure the equivalent resistance we placed the DMM in terminal X of R1 and terminal X on R3.
 * To measure the capacitance of the capacitor we used the DMM in mode X.
