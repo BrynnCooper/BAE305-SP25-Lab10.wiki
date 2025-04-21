@@ -51,8 +51,7 @@ get_unique_water_quality_sites("/mnt/data/station.csv")
 ```
 3. Next, we used Chat GPT plus to create a map that pinpoints the location of every station in the database. The prompt used is shown below. 
 
-|Goal
-|Generate a map that shows the location of every station|
+|Goal|Generate a map that shows the location of every station|
 |-----|-----|
 |Model|Chat GPT based on GPT-4-Turbo|
 |Prompt| Hello, Chat GPT! Please to generate a Python function that accesses the attached file, filters for the names of water quality measurement sites, and displays the location information for all sites without repetition.|
