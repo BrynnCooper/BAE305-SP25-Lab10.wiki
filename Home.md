@@ -16,8 +16,47 @@ The goal of this lab is to learn how to develop a software in Python to search f
 
 # Assembly Procedures
 
-Provide basic summary of steps performed in lab (**Do not copy and paste from lab assignment.**) The important part here is to provide detail that you had to develop in the lab which will be more important in later labs.
-You must include Schematics, Engineering Drawings, and Programming if appropriate in this section.
+**Part 1 - Map it**
+
+1. First, we downloaded the file named station.csv from the canvas assignment. We also opened the file using excel to examine it, taking note of the type of information provided in the database. 
+
+2. Next, we chose to use Chat GPT plus to generate a Python function that accesses the database, filters for the names of water quality measurement sites, and displays the location information for all sites without repetition. The prompt we used is shown below: 
+
+|Goal|Generate a function to accesses station.csv to get information about water quality sites and displays its findings.|
+|-----|-----|
+|Model|Chat GPT based on GPT-4-Turbo|
+|Prompt| Hello, Chat GPT! Please to generate a Python function that accesses the attached file, filters for the names of water quality measurement sites, and displays the location information for all sites without repetition.|
+
+
+The code we retrieved from Chat GPT is shown below: 
+
+```Python
+def get_unique_water_quality_sites(file_path):
+    import pandas as pd
+
+    # Load data
+    df = pd.read_csv(file_path)
+
+    # Filter rows where location type is water-related
+    water_related = df[df['MonitoringLocationTypeName'].str.contains("stream|river|spring|lake|reservoir|ocean|bay", case=False, na=False)]
+
+    # Drop duplicates based on location name and ID
+    unique_sites = water_related[['MonitoringLocationIdentifier', 'MonitoringLocationName', 'MonitoringLocationTypeName']].drop_duplicates()
+
+    # Display the results
+    print(unique_sites.to_string(index=False))
+
+# Usage
+get_unique_water_quality_sites("/mnt/data/station.csv")
+```
+3. Next, we used Chat GPT plus to create a map that pinpoints the location of every station in the database. The prompt used is shown below. 
+
+|Goal
+|Generate a map that shows the location of every station|
+|-----|-----|
+|Model|Chat GPT based on GPT-4-Turbo|
+|Prompt| Hello, Chat GPT! Please to generate a Python function that accesses the attached file, filters for the names of water quality measurement sites, and displays the location information for all sites without repetition.|
+
 
 
 # Test Equipment
