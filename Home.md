@@ -26,6 +26,12 @@ The goal of this lab is to learn how to develop a software in Python to search f
 
 **Part 2 - What's Normal**
 
+1. First, we downloaded the file named narrowresult.csv from the Canvas assignment. We also opened the file using excel to examine it, taking note of the type of information provided in the database. 
+
+2. Next, we used Chat GPT plus to generate a Python function that accesses the database, filters for the names of water quality measurement sites, and displays the location information for all sites without repetition. 
+
+
+
 # Results
 
 **Part 1 - Map it**
@@ -101,11 +107,7 @@ _Figure 1: Water Quality Stations Map_
 
 **Part 2- What's Normal**
 
-1. First, we downloaded the file named narrowresult.csv from the Canvas assignment. We also opened the file using excel to examine it, taking note of the type of information provided in the database. 
-
-2. Next, we used Chat GPT plus to generate a Python function that accesses the database, filters for the names of water quality measurement sites, and displays the location information for all sites without repetition. 
-
-The prompt we used is shown below: 
+1. The prompt we used to sort the narrow results file is shown below: 
 
 |Goal|Generate a function to access narrowresult.csv to get information about water quality sites and display its findings.|
 |-----|-----|
