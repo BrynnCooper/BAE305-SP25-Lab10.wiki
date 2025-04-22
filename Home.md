@@ -16,17 +16,21 @@ The goal of this lab is to learn how to develop a software in Python to search f
 
 # Methods and Tests
 
-Engineering documentation necessary to repeat the project. Should include:
-* Main goal of the code you have developed
-* AI Models used during the lab
+**Part 1 - Map it**
+
+1. First, we downloaded the file named station.csv from the canvas assignment. We also opened the file using excel to examine it, taking note of the type of information provided in the database. 
+
+2. Next, we chose to use Chat GPT plus to generate a Python function that accesses the database, filters for the names of water quality measurement sites, and displays the location information for all sites without repetition. The prompt we used is shown in the results section. 
+
+3. Next, we used Chat GPT plus to to create a map that pinpoints the location of every station in the database. The map is shown in  the results section. 
+
+**Part 2 - What's Normal**
 
 # Results
 
 **Part 1 - Map it**
 
-1. First, we downloaded the file named station.csv from the canvas assignment. We also opened the file using excel to examine it, taking note of the type of information provided in the database. 
-
-2. Next, we chose to use Chat GPT plus to generate a Python function that accesses the database, filters for the names of water quality measurement sites, and displays the location information for all sites without repetition. The prompt we used is shown below: 
+1. The prompt we used to sort the data is shown below: 
 
 |Goal|Generate a function to accesses station.csv to get information about water quality sites and displays its findings.|
 |-----|-----|
