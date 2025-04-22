@@ -1,5 +1,5 @@
 # BAE305-SP25-Lab10
-Elizabeth’s and Brynns Lab 10 Report
+Elizabeth’s and Brynn's Lab 10 Report
 # Laboratory Report for Lab 10 of BAE305 Spring 2024
 # Lab 10 – Python and AI
 * By: Brynn Cooper and Elizabeth Frericks
