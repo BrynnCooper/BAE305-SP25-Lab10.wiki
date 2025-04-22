@@ -231,6 +231,125 @@ _Figure 2: Phosphorus and Ammonia Measurements Over Time Graph_
 
 **Part 3 - Streamlit**
 
+1. We first went to streamlit.io and signed in, connecting our GitHub account to the website.
+
+2. Within GitHub, we created a new public repository to store the app code. We then added an empty file to the main branch called streamlit_app.py and committed the changes. 
+
+3. Back into the Streamlit portal, we clicked "Create app" and selected to deploy a public app from Github. We then named our app, and selected the main file path. Next, we renamed the URL and deployed it.
+
+4. Next, we wanted to create an app in Streamlit with the code incorporated. To do this, we asked Chat GPT. The prompt and provided code is given below.
+
+|Goal|Create an app for streamlit to incorporate code|
+|-----|-----|
+|Model|Chat GPT based on GPT-4-Turbo|
+|Prompt| Please develop a Streamlit app that allows the user to upload both databases used in Part 1 and 2, to search for a contaminant in the databases. Once a contaminant has been selected you should be able to define the range of values and dates that you want to show. After modifying the ranges, update the map showing the location of the stations with the contaminant within that range and measured during the time frame. It should also show you a trend over time of the contaminant in all the stations shown.|
+
+5. However, when we did this, no app was developed, and an error message was given. To solve this, we put the error code into Chat GPT. The prompt is given below:
+
+|Goal|Solve an error to make an app|
+|-----|-----|
+|Model|Chat GPT based on GPT-4-Turbo|
+|Prompt|This is the error that it gave me when I ran it: @ElizabethFrericks ➜ /workspaces/Lab10AppCode (main) $ /usr/local/bin/python /workspaces/Lab10AppCode/streamlit_app.py Traceback (most recent call last): File "/workspaces/Lab10AppCode/streamlit_app.py", line 5, in <module> from streamlit_folium import st_folium ModuleNotFoundError: No module named 'streamlit_folium' @ElizabethFrericks ➜ /workspaces/Lab10AppCode (main) $
+
+https://anaconda.cloud/share/notebooks/b64aba57-d9dc-491e-8e25-c58f61c1eb9f/overview
+
+The code that it gave us is below:
+
+```c++
+import streamlit as st
+import pandas as pd
+import folium
+from folium.plugins import MarkerCluster
+from streamlit_folium import st_folium
+import matplotlib.pyplot as plt
+
+st.set_page_config(layout="wide")
+
+st.title("Water Quality Analysis Dashboard")
+
+# File uploaders
+st.sidebar.header("Upload Data Files")
+station_file = st.sidebar.file_uploader("Upload Station Data (CSV)", type=["csv"])
+result_file = st.sidebar.file_uploader("Upload Water Quality Results (CSV)", type=["csv"])
+
+if station_file and result_file:
+    # Load files
+    station_df = pd.read_csv(station_file)
+    result_df = pd.read_csv(result_file)
+
+    # Filter out invalid values
+    result_df = result_df[result_df['CharacteristicName'].apply(lambda x: isinstance(x, str))]
+
+    # Convert columns
+    result_df['ActivityStartDate'] = pd.to_datetime(result_df['ActivityStartDate'], errors='coerce')
+    result_df['ResultMeasureValue'] = pd.to_numeric(result_df['ResultMeasureValue'], errors='coerce')
+    result_df = result_df.dropna(subset=['ActivityStartDate', 'ResultMeasureValue'])
+
+    # Select contaminant
+    st.sidebar.header("Filter Options")
+    contaminants = sorted(result_df['CharacteristicName'].dropna().unique())
+    selected_contaminant = st.sidebar.selectbox("Select a Contaminant", contaminants)
+
+    # Filter for selected contaminant
+    filtered_df = result_df[result_df['CharacteristicName'] == selected_contaminant]
+
+    # Date range selector
+    min_date = filtered_df['ActivityStartDate'].min()
+    max_date = filtered_df['ActivityStartDate'].max()
+    date_range = st.sidebar.date_input("Select Date Range", [min_date, max_date], min_value=min_date, max_value=max_date)
+
+    # Value range selector
+    min_value = float(filtered_df['ResultMeasureValue'].min())
+    max_value = float(filtered_df['ResultMeasureValue'].max())
+    value_range = st.sidebar.slider("Select Value Range", min_value, max_value, (min_value, max_value))
+
+    # Apply all filters
+    filtered_df = filtered_df[(filtered_df['ActivityStartDate'] >= pd.to_datetime(date_range[0])) &
+                               (filtered_df['ActivityStartDate'] <= pd.to_datetime(date_range[1])) &
+                               (filtered_df['ResultMeasureValue'] >= value_range[0]) &
+                               (filtered_df['ResultMeasureValue'] <= value_range[1])]
+
+    # Merge with station data
+    merged_df = pd.merge(filtered_df, station_df, on='MonitoringLocationIdentifier', how='inner')
+    merged_df = merged_df.dropna(subset=['LatitudeMeasure', 'LongitudeMeasure'])
+
+    # Map section
+    st.subheader("Station Locations")
+    if not merged_df.empty:
+        m = folium.Map(location=[merged_df['LatitudeMeasure'].mean(), merged_df['LongitudeMeasure'].mean()], zoom_start=7)
+        marker_cluster = MarkerCluster().add_to(m)
+        for _, row in merged_df.iterrows():
+            folium.Marker(
+                location=[row['LatitudeMeasure'], row['LongitudeMeasure']],
+                popup=f"{row['MonitoringLocationName']}<br>{selected_contaminant}: {row['ResultMeasureValue']}",
+                tooltip=row['MonitoringLocationName']
+            ).add_to(marker_cluster)
+        st_data = st_folium(m, width=1200)
+    else:
+        st.warning("No data matches your filters.")
+
+    # Trend section
+    st.subheader("Contaminant Trend Over Time")
+    if not merged_df.empty:
+        fig, ax = plt.subplots(figsize=(12, 6))
+        for site, group in merged_df.groupby('MonitoringLocationIdentifier'):
+            group = group.sort_values('ActivityStartDate')
+            ax.plot(group['ActivityStartDate'], group['ResultMeasureValue'], label=site)
+        ax.set_title(f"{selected_contaminant} Levels Over Time")
+        ax.set_xlabel("Date")
+        ax.set_ylabel("Measured Value")
+        ax.legend(title="Station", bbox_to_anchor=(1.05, 1), loc='upper left')
+        ax.grid(True)
+        st.pyplot(fig)
+else:
+    st.info("Please upload both data files to begin.")
+```
+The websites that Chat GPT gave us is given.
+https://legendary-space-goldfish-975x7ggj7rgg29v6-8502.app.github.dev/
+
+Local URL: http://localhost:8502
+Network URL: http://10.0.1.188:8502
+External URL: http://20.42.11.19:8502
 
 # Discussion
 What you can learn from the results obtained.
