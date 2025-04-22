@@ -363,4 +363,4 @@ import folium
 
 # Conclusion
 
-In summary, we used Chat GPT to develop a code to access two Python libraries to get information about water quality to display a map, the water quality findings, and create an app in Streamlit.
+In summary, we used Chat GPT to develop a code to access two Python libraries to get information about water quality. With this information from both station.csv and narrowresult.csv, we had Chat GPT display a map, create a scatterplot graph, and create an app in Streamlit.
