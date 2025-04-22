@@ -347,14 +347,20 @@ else:
 The websites that Chat GPT gave us is given.
 https://legendary-space-goldfish-975x7ggj7rgg29v6-8502.app.github.dev/
 
-Local URL: http://localhost:8502
-Network URL: http://10.0.1.188:8502
-External URL: http://20.42.11.19:8502
+* Local URL: http://localhost:8502
+* Network URL: http://10.0.1.188:8502
+* External URL: http://20.42.11.19:8502
 
 # Discussion
-What you can learn from the results obtained.
+
+In this lab, we learned that AI programs can be a great resource to use when accessing spreadsheets of information and organizing them for the user. Deliverables such as scatterplots, maps, and apps can be developed from AI. However, we also learned that it takes a lot of patience and debugging to get these correct, and ambitious goals have to be simplified. The codes in the Results section also taught us how to use Streamlit as a resource. For example, the first three lines of code of Part 3: Step 5 are important as they import three common Python libraries for web application development.
+
+```c++
+import streamlit as st
+import pandas as pd
+import folium
+```
 
 # Conclusion
 
-In summary, we measured the resistance using the DMM we found out that most of the resistors fell within the tolerance.
-We also used a sensor and an Arduino controller to read a physical value. The error was acceptable/ too large. I think the resistance and capacitance measurements were long and repetitive, a better use of this time would have been to use the mathematical options of the oscilloscope.
+In summary, we used Chat GPT to develop a code to access two Python libraries to get information about water quality to display a map, the water quality findings, and create an app in Streamlit.
