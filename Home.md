@@ -357,8 +357,8 @@ if station_file and result_file:
 else:
     st.info("Please upload both data files to begin.")
 ```
-The websites that Chat GPT gave us is given.
-https://legendary-space-goldfish-975x7ggj7rgg29v6-8502.app.github.dev/
+The websites that were given in the output of the code on GitHub: 
+https://legendary-space-goldfish-975x7ggj7rgg29v6-8501.app.github.dev/
 
 * Local URL: http://localhost:8502
 * Network URL: http://10.0.1.188:8502
