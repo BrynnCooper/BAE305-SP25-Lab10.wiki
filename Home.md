@@ -115,6 +115,7 @@ station_map.save("water_quality_stations_map.html")
 ```
 
 ![image](https://github.com/user-attachments/assets/fdec026c-4211-4f72-9336-de8139012be8)
+
 _Figure 1: Water Quality Stations Map_
 
 **Part 2- What's Normal**
@@ -245,6 +246,7 @@ plot_characteristic_over_time("narrowresult.csv", "Dissolved Oxygen")
 ```
 
 ![image](https://github.com/user-attachments/assets/2ceb67d2-1323-4e6f-8dcb-d0ac8e30bf76)
+
 _Figure 2: Phosphorus and Ammonia Measurements Over Time Graph_
 
 **Part 3 - Streamlit**
@@ -357,12 +359,24 @@ if station_file and result_file:
 else:
     st.info("Please upload both data files to begin.")
 ```
-The websites that were given in the output of the code on GitHub: 
+These are the websites that were given in the output of the code on GitHub: 
 https://legendary-space-goldfish-975x7ggj7rgg29v6-8501.app.github.dev/
 
 * Local URL: http://localhost:8502
 * Network URL: http://10.0.1.188:8502
 * External URL: http://20.42.11.19:8502
+
+A picture of the app before the files are uploaded is shown below: 
+
+![image](https://github.com/user-attachments/assets/8d379e1f-e4ee-4bad-b547-50576ec445f2)
+
+_Figure 3: Streamlit App_
+
+The links to the GitHub repository where we developed our Streamlit app is below: 
+
+* Codespace: https://legendary-space-goldfish-975x7ggj7rgg29v6.github.dev/
+* Repository: https://github.com/ElizabethFrericks/Lab10AppCode
+
 
 # Discussion
 
