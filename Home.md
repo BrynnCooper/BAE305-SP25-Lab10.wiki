@@ -30,6 +30,18 @@ The goal of this lab is to learn how to develop a software in Python to search f
 
 2. Next, we used Chat GPT plus to generate a Python function that accesses the database, filters for the names of water quality measurement sites, and displays the location information for all sites without repetition. 
 
+3. Next, we asked Chat GPT plus to modify the code you can ask for two characteristics at the same time. 
+
+**Part 3 - Streamlit**
+
+1. We first went to streamlit.io and signed in, connecting our GitHub account to the website.
+
+2. Within GitHub, we created a new public repository to store the app code. We then added an empty file to the main branch called streamlit_app.py and committed the changes. 
+
+3. Back into the Streamlit portal, we clicked "Create app" and selected to deploy a public app from Github. We then named our app, and selected the main file path. Next, we renamed the URL and deployed it.
+
+4. Next, we wanted to create an app in Streamlit with the code incorporated. To do this, we asked Chat GPT. The prompt and provided code is in the results section. 
+
 
 
 # Results
@@ -237,11 +249,6 @@ _Figure 2: Phosphorus and Ammonia Measurements Over Time Graph_
 
 **Part 3 - Streamlit**
 
-1. We first went to streamlit.io and signed in, connecting our GitHub account to the website.
-
-2. Within GitHub, we created a new public repository to store the app code. We then added an empty file to the main branch called streamlit_app.py and committed the changes. 
-
-3. Back into the Streamlit portal, we clicked "Create app" and selected to deploy a public app from Github. We then named our app, and selected the main file path. Next, we renamed the URL and deployed it.
 
 4. Next, we wanted to create an app in Streamlit with the code incorporated. To do this, we asked Chat GPT. The prompt and provided code is given below.
 
